@@ -9,9 +9,8 @@ int computeModifiedValue(int baseValue, int adjustment, int count) {
         return (input * 3) + 7;
     };
     
-    for (int i = 0; i < 5; ++i) {
-        count += baseValue - (adjustment * (i % 2 == 0 ? 1 : 0));
-    }
+    int loopEffect = 5 * baseValue - 3 * adjustment;
+    count += loopEffect;
     
     if (count % 2 == 0) {
         return computeTransform(baseValue) + adjustment;
@@ -27,6 +26,7 @@ int main() {
 
     for (size_t index = 1; index < dataVector.size(); ++index) {
         xorResult ^= dataVector[index];
+        
         if (dataVector[index] > 10) {
             accumulatedValue += dataVector[index];
         } else {
@@ -34,14 +34,11 @@ int main() {
         }
     }
 
-    int powerOfTwo = 1;
-    for (int i = 0; i < 5; ++i) {
-        powerOfTwo *= 2;
-    }
+    const int powerOfTwo = 32;
 
     double finalResult;
     if (xorResult == 35) {
-        finalResult = sqrt(static_cast<double>(accumulatedValue));
+        finalResult = sqrt(accumulatedValue);
     } else if (xorResult < 35 && accumulatedValue > 0) {
         finalResult = static_cast<double>(accumulatedValue) / powerOfTwo;
     } else {
