@@ -4,13 +4,16 @@
 #include <algorithm>
 using namespace std;
 
+int computeTransform(int input) {
+    return (input * 3) + 7;
+}
+
+int calculateLoopEffect(int baseValue, int adjustment) {
+    return 5 * baseValue - 3 * adjustment;
+}
+
 int computeModifiedValue(int baseValue, int adjustment, int count) {
-    auto computeTransform = [](int input) -> int {
-        return (input * 3) + 7;
-    };
-    
-    int loopEffect = 5 * baseValue - 3 * adjustment;
-    count += loopEffect;
+    count += calculateLoopEffect(baseValue, adjustment);
     
     if (count % 2 == 0) {
         return computeTransform(baseValue) + adjustment;
@@ -19,10 +22,9 @@ int computeModifiedValue(int baseValue, int adjustment, int count) {
     }
 }
 
-int main() {
-    vector<int> dataVector = {10, 5, 20, 15, 30};
-    int xorResult = dataVector[0];
-    int accumulatedValue = 0;
+void processDataVector(const vector<int>& dataVector, int& xorResult, int& accumulatedValue) {
+    xorResult = dataVector[0];
+    accumulatedValue = 0;
 
     for (size_t index = 1; index < dataVector.size(); ++index) {
         xorResult ^= dataVector[index];
@@ -33,17 +35,27 @@ int main() {
             accumulatedValue = computeModifiedValue(xorResult, accumulatedValue, dataVector.size());
         }
     }
+}
 
+double calculateFinalResult(int xorResult, int accumulatedValue) {
     const int powerOfTwo = 32;
 
-    double finalResult;
     if (xorResult == 35) {
-        finalResult = sqrt(accumulatedValue);
+        return sqrt(accumulatedValue);
     } else if (xorResult < 35 && accumulatedValue > 0) {
-        finalResult = static_cast<double>(accumulatedValue) / powerOfTwo;
+        return static_cast<double>(accumulatedValue) / powerOfTwo;
     } else {
-        finalResult = 42.0;
+        return 42.0;
     }
+}
+
+int main() {
+    vector<int> dataVector = {10, 5, 20, 15, 30};
+    
+    int xorResult, accumulatedValue;
+    processDataVector(dataVector, xorResult, accumulatedValue);
+    
+    double finalResult = calculateFinalResult(xorResult, accumulatedValue);
 
     cout << "Final Result is: " << finalResult << endl;
     return 0;
