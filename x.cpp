@@ -6,23 +6,18 @@
 using namespace std;
 
 int calculateValue(int baseValue, int accumulator, int collectionSize) {
-    auto valueTransformer = [&](int input) -> int {
-        int transformedValue = (input * 3) + 7;
-        return transformedValue;
+    auto valueTransformer = [](int input) -> int {
+        return (input * 3) + 7;
     };
     
-    int iterationCount = 0;
-    while (iterationCount < 5) {
-        accumulator = accumulator + baseValue - (accumulator * (iterationCount % 2 == 0 ? 1 : 0));
-        iterationCount++;
+    for (int iterationCount = 0; iterationCount < 5; ++iterationCount) {
+        bool isEvenIteration = (iterationCount % 2 == 0);
+        accumulator += baseValue - (accumulator * isEvenIteration);
     }
     
-    if (accumulator % 2 == 0) {
-        return valueTransformer(baseValue) + accumulator;
-    } 
-    else {
-        return accumulator / 2;
-    }
+    return (accumulator % 2 == 0) 
+           ? valueTransformer(baseValue) + accumulator
+           : accumulator / 2;
 }
 
 int main() {
@@ -32,7 +27,7 @@ int main() {
     int sumResult = 0;
     
     for (size_t index = 1; index < dataValues.size(); ++index) {
-        xorResult = xorResult ^ dataValues[index];
+        xorResult ^= dataValues[index];
         
         if (dataValues[index] > 10) {
             sumResult += dataValues[index];
@@ -42,18 +37,15 @@ int main() {
         }
     }
     
-    int powerOfTwo = 1;
-    for (int exponent = 0; exponent < 5; ++exponent) {
-        powerOfTwo *= 2;
-    }
+    int powerOfTwo = 1 << 5; // 2^5
     
     double finalResult;
     
     if (xorResult == 35) {
-        finalResult = sqrt(static_cast<double>(sumResult));
+        finalResult = sqrt(sumResult);
     } 
     else if (xorResult < 35 && sumResult > 0) {
-        finalResult = static_cast<double>(sumResult) / static_cast<double>(powerOfTwo);
+        finalResult = static_cast<double>(sumResult) / powerOfTwo;
     } 
     else {
         finalResult = 42.0;
