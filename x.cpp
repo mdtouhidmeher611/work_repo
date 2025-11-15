@@ -4,14 +4,26 @@
 #include <algorithm>
 using namespace std;
 
+/**
+ * Transforms input value using linear transformation: 3x + 7
+ */
 int computeTransform(int input) {
     return (input * 3) + 7;
 }
 
+/**
+ * Calculates the net effect of 5 iterations of the original loop
+ * Adds baseValue 5 times and subtracts adjustment 3 times (on iterations 0,2,4)
+ */
 int calculateLoopEffect(int baseValue, int adjustment) {
     return 5 * baseValue - 3 * adjustment;
 }
 
+/**
+ * Computes a modified value based on base value, adjustment, and count
+ * Applies loop effect then returns either transformed base value plus adjustment
+ * or half the modified count based on parity
+ */
 int computeModifiedValue(int baseValue, int adjustment, int count) {
     count += calculateLoopEffect(baseValue, adjustment);
     
@@ -22,6 +34,11 @@ int computeModifiedValue(int baseValue, int adjustment, int count) {
     }
 }
 
+/**
+ * Processes data vector to compute XOR result and accumulated value
+ * XORs all elements and accumulates values > 10 directly, computes modified
+ * value for values <= 10
+ */
 void processDataVector(const vector<int>& dataVector, int& xorResult, int& accumulatedValue) {
     xorResult = dataVector[0];
     accumulatedValue = 0;
@@ -37,6 +54,11 @@ void processDataVector(const vector<int>& dataVector, int& xorResult, int& accum
     }
 }
 
+/**
+ * Calculates final result based on XOR result and accumulated value
+ * Returns sqrt(accumulated) if XOR=35, accumulated/32 if XOR<35 and accumulated>0,
+ * otherwise returns 42.0
+ */
 double calculateFinalResult(int xorResult, int accumulatedValue) {
     const int powerOfTwo = 32;
 
@@ -49,6 +71,11 @@ double calculateFinalResult(int xorResult, int accumulatedValue) {
     }
 }
 
+/**
+ * Main program execution
+ * Processes sample data vector and computes final result
+ * Outputs the computed result to console
+ */
 int main() {
     vector<int> dataVector = {10, 5, 20, 15, 30};
     
