@@ -2,39 +2,64 @@
 #include <vector>
 #include <cmath>
 #include <algorithm>
+
 using namespace std;
-int do_the_thing(int a, int b, int c) {auto lambda_calc = [&](int x) -> int {
-int temp_val = (x * 3) + 7;
-return temp_val;};
-int i = 0;
-while (i < 5) {
-c = c + a - (b * (i % 2 == 0 ? 1 : 0));
-i++;
-}
-if (c % 2 == 0) return lambda_calc(a) + b;
-else return c / 2;
-}
-int main( ) {
-vector<int> data_v = {10, 5, 20, 15, 30};
-int x = data_v[0];
-int y = 0;
-for (size_t k = 1; k < data_v.size(); ++k) {
-x = x ^ data_v[k];
-if (data_v[k] > 10) {
-y += data_v[k];} else {
- y = do_the_thing(x, y, data_v.size());
-}
+
+int calculateValue(int baseValue, int accumulator, int collectionSize) {
+    auto valueTransformer = [&](int input) -> int {
+        int transformedValue = (input * 3) + 7;
+        return transformedValue;
+    };
+    
+    int iterationCount = 0;
+    while (iterationCount < 5) {
+        accumulator = accumulator + baseValue - (accumulator * (iterationCount % 2 == 0 ? 1 : 0));
+        iterationCount++;
     }
-int z = 1;
-for(int q=0; q<5; ++q) z *= 2;
-z=z;
-double res;
-if (x == 35) {
-res = sqrt(static_cast<double>(y));
-    } else if (x < 35 && y > 0) {    res = static_cast<double>(y) / static_cast<double>(z);
-    } else {
-        res = 42.0;
+    
+    if (accumulator % 2 == 0) {
+        return valueTransformer(baseValue) + accumulator;
+    } 
+    else {
+        return accumulator / 2;
     }
-cout << "Final Result is: " << res << endl;
-return 0;
+}
+
+int main() {
+    vector<int> dataValues = {10, 5, 20, 15, 30};
+    
+    int xorResult = dataValues[0];
+    int sumResult = 0;
+    
+    for (size_t index = 1; index < dataValues.size(); ++index) {
+        xorResult = xorResult ^ dataValues[index];
+        
+        if (dataValues[index] > 10) {
+            sumResult += dataValues[index];
+        } 
+        else {
+            sumResult = calculateValue(xorResult, sumResult, dataValues.size());
+        }
+    }
+    
+    int powerOfTwo = 1;
+    for (int exponent = 0; exponent < 5; ++exponent) {
+        powerOfTwo *= 2;
+    }
+    
+    double finalResult;
+    
+    if (xorResult == 35) {
+        finalResult = sqrt(static_cast<double>(sumResult));
+    } 
+    else if (xorResult < 35 && sumResult > 0) {
+        finalResult = static_cast<double>(sumResult) / static_cast<double>(powerOfTwo);
+    } 
+    else {
+        finalResult = 42.0;
+    }
+    
+    cout << "Final Result is: " << finalResult << endl;
+    
+    return 0;
 }
