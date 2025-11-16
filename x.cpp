@@ -1,40 +1,264 @@
 #include <iostream>
 #include <vector>
 #include <cmath>
-#include <algorithm>
+
 using namespace std;
-int do_the_thing(int a, int b, int c) {auto lambda_calc = [&](int x) -> int {
-int temp_val = (x * 3) + 7;
-return temp_val;};
-int i = 0;
-while (i < 5) {
-c = c + a - (b * (i % 2 == 0 ? 1 : 0));
-i++;
-}
-if (c % 2 == 0) return lambda_calc(a) + b;
-else return c / 2;
-}
-int main( ) {
-vector<int> data_v = {10, 5, 20, 15, 30};
-int x = data_v[0];
-int y = 0;
-for (size_t k = 1; k < data_v.size(); ++k) {
-x = x ^ data_v[k];
-if (data_v[k] > 10) {
-y += data_v[k];} else {
- y = do_the_thing(x, y, data_v.size());
-}
+
+// ------------------------------------------------------
+// Performs a custom calculation based on inputs a, b, c
+// ------------------------------------------------------
+int computeValue(int a, int b, int c) 
+{
+    auto calculate = [&](int x) {
+        return (x * 3) + 7;
+    };
+
+    // Modify c in a predictable pattern
+    for (int i = 0; i < 5; ++i) {
+        bool subtractB = (i % 2 == 0);
+        c = c + a - (subtractB ? b : 0);
     }
-int z = 1;
-for(int q=0; q<5; ++q) z *= 2;
-z=z;
-double res;
-if (x == 35) {
-res = sqrt(static_cast<double>(y));
-    } else if (x < 35 && y > 0) {    res = static_cast<double>(y) / static_cast<double>(z);
-    } else {
-        res = 42.0;
+
+    // Final result based on parity of c
+    return (c % 2 == 0) ? calculate(a) + b : c / 2;
+}
+
+// ------------------------------------------------------
+// Main program
+// ------------------------------------------------------
+int main() 
+{
+    vector<int> values = {10, 5, 20, 15, 30};
+    int x = values[0];
+    int y = 0;
+
+    // Combine values with XOR and update y
+    for (size_t i = 1; i < values.size(); ++i) {
+        x ^= values[i];
+
+        if (values[i] > 10) {
+            y += values[i];
+        } else {
+            y = computeValue(x, y, static_cast<int>(values.size()));
+        }
     }
-cout << "Final Result is: " << res << endl;
-return 0;
+
+    // Compute z = 2^5 = 32
+    int z = 1;
+    for (int i = 0; i < 5; ++i) {
+        z *= 2;
+    }
+
+    // Decide result based on x and y
+    double result = 0.0;
+    if (x == 35) {
+        result = sqrt(static_cast<double>(y));
+    } 
+    else if (x < 35 && y > 0) {
+        result = static_cast<double>(y) / z;
+    } 
+    else {
+        result = 42.0;
+    }
+
+    cout << "Final Result is: " << result << endl;
+    return 0;
+}
+#include <iostream>
+#include <vector>
+#include <cmath>
+
+using namespace std;
+
+// ------------------------------------------------------
+// Performs a custom calculation based on inputs a, b, c
+// ------------------------------------------------------
+int computeValue(int a, int b, int c) 
+{
+    auto calculate = [&](int x) {
+        return (x * 3) + 7;
+    };
+
+    // Modify c in a predictable pattern
+    for (int i = 0; i < 5; ++i) {
+        bool subtractB = (i % 2 == 0);
+        c = c + a - (subtractB ? b : 0);
+    }
+
+    // Final result based on parity of c
+    return (c % 2 == 0) ? calculate(a) + b : c / 2;
+}
+
+// ------------------------------------------------------
+// Main program
+// ------------------------------------------------------
+int main() 
+{
+    vector<int> values = {10, 5, 20, 15, 30};
+    int x = values[0];
+    int y = 0;
+
+    // Combine values with XOR and update y
+    for (size_t i = 1; i < values.size(); ++i) {
+        x ^= values[i];
+
+        if (values[i] > 10) {
+            y += values[i];
+        } else {
+            y = computeValue(x, y, static_cast<int>(values.size()));
+        }
+    }
+
+    // Compute z = 2^5 = 32
+    int z = 1;
+    for (int i = 0; i < 5; ++i) {
+        z *= 2;
+    }
+
+    // Decide result based on x and y
+    double result = 0.0;
+    if (x == 35) {
+        result = sqrt(static_cast<double>(y));
+    } 
+    else if (x < 35 && y > 0) {
+        result = static_cast<double>(y) / z;
+    } 
+    else {
+        result = 42.0;
+    }
+
+    cout << "Final Result is: " << result << endl;
+    return 0;
+}
+#include <iostream>
+#include <vector>
+#include <cmath>
+
+using namespace std;
+
+// ------------------------------------------------------
+// Performs a custom calculation based on inputs a, b, c
+// ------------------------------------------------------
+int computeValue(int a, int b, int c) 
+{
+    auto calculate = [&](int x) {
+        return (x * 3) + 7;
+    };
+
+    // Modify c in a predictable pattern
+    for (int i = 0; i < 5; ++i) {
+        bool subtractB = (i % 2 == 0);
+        c = c + a - (subtractB ? b : 0);
+    }
+
+    // Final result based on parity of c
+    return (c % 2 == 0) ? calculate(a) + b : c / 2;
+}
+
+// ------------------------------------------------------
+// Main program
+// ------------------------------------------------------
+int main() 
+{
+    vector<int> values = {10, 5, 20, 15, 30};
+    int x = values[0];
+    int y = 0;
+
+    // Combine values with XOR and update y
+    for (size_t i = 1; i < values.size(); ++i) {
+        x ^= values[i];
+
+        if (values[i] > 10) {
+            y += values[i];
+        } else {
+            y = computeValue(x, y, static_cast<int>(values.size()));
+        }
+    }
+
+    // Compute z = 2^5 = 32
+    int z = 1;
+    for (int i = 0; i < 5; ++i) {
+        z *= 2;
+    }
+
+    // Decide result based on x and y
+    double result = 0.0;
+    if (x == 35) {
+        result = sqrt(static_cast<double>(y));
+    } 
+    else if (x < 35 && y > 0) {
+        result = static_cast<double>(y) / z;
+    } 
+    else {
+        result = 42.0;
+    }
+
+    cout << "Final Result is: " << result << endl;
+    return 0;
+}
+#include <iostream>
+#include <vector>
+#include <cmath>
+
+using namespace std;
+
+// ------------------------------------------------------
+// Performs a custom calculation based on inputs a, b, c
+// ------------------------------------------------------
+int computeValue(int a, int b, int c) 
+{
+    auto calculate = [&](int x) {
+        return (x * 3) + 7;
+    };
+
+    // Modify c in a predictable pattern
+    for (int i = 0; i < 5; ++i) {
+        bool subtractB = (i % 2 == 0);
+        c = c + a - (subtractB ? b : 0);
+    }
+
+    // Final result based on parity of c
+    return (c % 2 == 0) ? calculate(a) + b : c / 2;
+}
+
+// ------------------------------------------------------
+// Main program
+// ------------------------------------------------------
+int main() 
+{
+    vector<int> values = {10, 5, 20, 15, 30};
+    int x = values[0];
+    int y = 0;
+
+    // Combine values with XOR and update y
+    for (size_t i = 1; i < values.size(); ++i) {
+        x ^= values[i];
+
+        if (values[i] > 10) {
+            y += values[i];
+        } else {
+            y = computeValue(x, y, static_cast<int>(values.size()));
+        }
+    }
+
+    // Compute z = 2^5 = 32
+    int z = 1;
+    for (int i = 0; i < 5; ++i) {
+        z *= 2;
+    }
+
+    // Decide result based on x and y
+    double result = 0.0;
+    if (x == 35) {
+        result = sqrt(static_cast<double>(y));
+    } 
+    else if (x < 35 && y > 0) {
+        result = static_cast<double>(y) / z;
+    } 
+    else {
+        result = 42.0;
+    }
+
+    cout << "Final Result is: " << result << endl;
+    return 0;
 }
