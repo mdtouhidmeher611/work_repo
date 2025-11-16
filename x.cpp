@@ -4,13 +4,13 @@
 using namespace std;
 
 int computeTransformedValue(int primary, int secondary, int count) {
-    auto transform = [](int x) { return 3 * x + 7; };
     int computed = count;
     for (int c = 0; c < 5; ++c) {
-        int adjustment = (c % 2 == 0) ? secondary : 0;
-        computed += primary - adjustment;
+        computed += primary - ((c % 2 == 0) ? secondary : 0);
     }
-    return (computed % 2 == 0) ? transform(primary) + secondary : computed / 2;
+    return (computed % 2 == 0)
+        ? (3 * primary + 7 + secondary)
+        : (computed / 2);
 }
 
 int main() {
