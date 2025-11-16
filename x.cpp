@@ -2,39 +2,58 @@
 #include <vector>
 #include <cmath>
 #include <algorithm>
+
 using namespace std;
-int do_the_thing(int a, int b, int c) {auto lambda_calc = [&](int x) -> int {
-int temp_val = (x * 3) + 7;
-return temp_val;};
-int i = 0;
-while (i < 5) {
-c = c + a - (b * (i % 2 == 0 ? 1 : 0));
-i++;
-}
-if (c % 2 == 0) return lambda_calc(a) + b;
-else return c / 2;
-}
-int main( ) {
-vector<int> data_v = {10, 5, 20, 15, 30};
-int x = data_v[0];
-int y = 0;
-for (size_t k = 1; k < data_v.size(); ++k) {
-x = x ^ data_v[k];
-if (data_v[k] > 10) {
-y += data_v[k];} else {
- y = do_the_thing(x, y, data_v.size());
-}
+
+int computeTransformedValue(int primary, int secondary, int count) {
+    auto valueTransformer = [](int input) -> int {
+        return (input * 3) + 7;
+    };
+    
+    int computed = count;
+    int cycles = 5;
+    
+    for (int cycle = 0; cycle < cycles; ++cycle) {
+        bool useModifier = (cycle % 2 == 0);
+        int adjustment = useModifier ? secondary : 0;
+        computed = computed + primary - adjustment;
     }
-int z = 1;
-for(int q=0; q<5; ++q) z *= 2;
-z=z;
-double res;
-if (x == 35) {
-res = sqrt(static_cast<double>(y));
-    } else if (x < 35 && y > 0) {    res = static_cast<double>(y) / static_cast<double>(z);
+    
+    if (computed % 2 == 0) {
+        return valueTransformer(primary) + secondary;
     } else {
-        res = 42.0;
+        return computed / 2;
     }
-cout << "Final Result is: " << res << endl;
-return 0;
+}
+
+int main() {
+    vector<int> dataset = {10, 5, 20, 15, 30};
+    int cumulativeXor = dataset[0];
+    int runningTotal = 0;
+    
+    for (size_t position = 1; position < dataset.size(); ++position) {
+        int currentValue = dataset[position];
+        cumulativeXor = cumulativeXor ^ currentValue;
+        
+        if (currentValue > 10) {
+            runningTotal += currentValue;
+        } else {
+            runningTotal = computeTransformedValue(cumulativeXor, runningTotal, dataset.size());
+        }
+    }
+    
+    int scalingFactor = 32;
+    
+    double output;
+    
+    if (cumulativeXor == 35) {
+        output = sqrt(static_cast<double>(runningTotal));
+    } else if (cumulativeXor < 35 && runningTotal > 0) {
+        output = static_cast<double>(runningTotal) / scalingFactor;
+    } else {
+        output = 42.0;
+    }
+    
+    cout << "Final Result: " << output << endl;
+    return 0;
 }
