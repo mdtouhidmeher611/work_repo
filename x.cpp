@@ -3,42 +3,43 @@
 #include <cmath>
 using namespace std;
 
+// Computes a transformed value based on inputs and fixed iteration logic
 int computeTransformedValue(int primary, int secondary, int count) {
-    int computed = count;
-    for (int c = 0; c < 5; ++c) {
-        computed += primary - ((c % 2 == 0) ? secondary : 0);
+    int computed = count; // start from count
+    for (int c = 0; c < 5; ++c) { // run 5 cycles
+        computed += primary - ((c % 2 == 0) ? secondary : 0); // adjust based on cycle parity
     }
-    return (computed % 2 == 0)
-        ? (3 * primary + 7 + secondary)
-        : (computed / 2);
+    return (computed % 2 == 0) // even result
+        ? (3 * primary + 7 + secondary) // transformed output
+        : (computed / 2); // odd result
 }
 
 int main() {
-    vector<int> dataset = {10, 5, 20, 15, 30};
-    int cumulativeXor = dataset[0];
-    int runningTotal = 0;
+    vector<int> dataset = {10, 5, 20, 15, 30}; // input dataset
+    int cumulativeXor = dataset[0]; // initial XOR
+    int runningTotal = 0; // accumulator
 
-    for (size_t i = 1; i < dataset.size(); ++i) {
-        int v = dataset[i];
-        cumulativeXor ^= v;
-        if (v > 10) {
-            runningTotal += v;
+    for (size_t i = 1; i < dataset.size(); ++i) { // iterate through dataset
+        int v = dataset[i]; // current value
+        cumulativeXor ^= v; // update XOR
+        if (v > 10) { // threshold check
+            runningTotal += v; // add to total
         } else {
-            runningTotal = computeTransformedValue(cumulativeXor, runningTotal, dataset.size());
+            runningTotal = computeTransformedValue(cumulativeXor, runningTotal, dataset.size()); // compute using function
         }
     }
 
-    int scalingFactor = 32;
-    double output;
+    int scalingFactor = 32; // divisor for scaling
+    double output; // result
 
-    if (cumulativeXor == 35) {
-        output = sqrt(runningTotal);
-    } else if (cumulativeXor < 35 && runningTotal > 0) {
-        output = double(runningTotal) / scalingFactor;
+    if (cumulativeXor == 35) { // special XOR case
+        output = sqrt(runningTotal); // square root path
+    } else if (cumulativeXor < 35 && runningTotal > 0) { // scaling path
+        output = double(runningTotal) / scalingFactor; // divide total
     } else {
-        output = 42.0;
+        output = 42.0; // fallback constant
     }
 
-    cout << "Final Result: " << output << endl;
-    return 0;
+    cout << "Final Result: " << output << endl; // print result
+    return 0; // exit
 }
